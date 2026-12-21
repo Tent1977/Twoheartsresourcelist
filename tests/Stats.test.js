@@ -51,6 +51,20 @@ describe('countByCategory()', () => {
     expect(countByCategory(all)).toEqual({});
   });
 
+  test('counts records with no category as "uncategorized"', () => {
+    // Records loaded from an old or hand-edited file may be missing a category
+    const list = [
+      { id: 1, active: true },
+      { id: 2, category: '', active: true },
+      { id: 3, category: 'food', active: true },
+    ];
+    expect(countByCategory(list)).toEqual({ uncategorized: 2, food: 1 });
+  });
+
+  test('treats a record with no active flag as active', () => {
+    expect(countByCategory([{ id: 1, category: 'food' }])).toEqual({ food: 1 });
+  });
+
   test('does not mutate input', () => {
     const copy = resources.map((r) => ({ ...r }));
     countByCategory(resources);
@@ -79,6 +93,25 @@ describe('topCategory()', () => {
 
   test('returns a string, not a number', () => {
     expect(typeof topCategory(resources)).toBe('string');
+  });
+
+  test('on a tie, returns the category that appears first', () => {
+    const tied = [
+      { id: 1, category: 'shelter', active: true },
+      { id: 2, category: 'food',    active: true },
+      { id: 3, category: 'food',    active: true },
+      { id: 4, category: 'shelter', active: true },
+    ];
+    expect(topCategory(tied)).toBe('shelter');
+  });
+
+  test('a later category with a higher count wins', () => {
+    const list = [
+      { id: 1, category: 'shelter', active: true },
+      { id: 2, category: 'food',    active: true },
+      { id: 3, category: 'food',    active: true },
+    ];
+    expect(topCategory(list)).toBe('food');
   });
 
   test('returns the single category when list has one active resource', () => {
