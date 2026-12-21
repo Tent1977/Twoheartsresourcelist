@@ -74,32 +74,6 @@
     "id": "pinewood-terrace-apartments"
   },
   {
-    "name": "Reno Housing Authority Housing Choice Voucher (Section 8) Program",
-    "operator": "Reno Housing Authority",
-    "category": "accepts_vouchers",
-    "population": "low-income households, Washoe County",
-    "address": "1525 E 9th St, 89512",
-    "city": "Reno",
-    "phone": "775-329-3630",
-    "website": "https://www.renoha.org/",
-    "units": null,
-    "ami_limits": "generally <=50% AMI",
-    "typical_rent": null,
-    "how_to_apply": "HCV waitlist CLOSED (last open Apr 15-May 3, 2024); RHA gives voucher holders a list of participating landlords at briefing (~375-400 landlords). Landlord liaison 775-329-3630 x272.",
-    "funding": "HUD HCV / MTW",
-    "status": "waitlist closed",
-    "notes": null,
-    "sources": [
-      "https://www.renoha.org/reno-housing-authority-waitlists-open/",
-      "https://www.renoha.org/wp-content/uploads/2026/09/RHA_FY2026_MTWReport.pdf",
-      "https://affordablehousingonline.com/housing-waiting-lists/Section-8-Voucher/Reno-Housing-Authority-Housing-Choice-Voucher-Waitlist/115200"
-    ],
-    "confidence": "high",
-    "group": "Affordable / Low-cost",
-    "also_in": [],
-    "id": "reno-housing-authority-housing-choice-voucher-section-8-prog"
-  },
-  {
     "name": "521 Lake St workforce housing",
     "operator": "Coldwater Capital",
     "category": "income_restricted",
@@ -247,32 +221,6 @@
     "group": "Affordable / Low-cost",
     "also_in": [],
     "id": "railyard-flats"
-  },
-  {
-    "name": "Reno Housing Authority - Public Housing (8 complexes, ~750 units)",
-    "operator": "Reno Housing Authority",
-    "category": "income_restricted",
-    "population": "low-income families, seniors, disabled",
-    "address": "RHA office: 1525 E 9th St, 89512",
-    "city": "Reno",
-    "phone": "775-329-3630",
-    "website": "https://www.renoha.org/public-housing/",
-    "units": 750,
-    "ami_limits": "<=80% AMI; rent ~30% of income",
-    "typical_rent": null,
-    "how_to_apply": "Apply to RHA when waitlists open; text RHARESIDENT to 888777 for alerts.",
-    "funding": "HUD public housing / MTW",
-    "status": "open",
-    "notes": "Complexes include Mineral Manor, Silverada Manor (150), Stead Manor (68), Myra Birch Manor, Essex Manor, Tom Sawyer Village (senior), John McGraw Court (senior, Sparks), Silver Sage Court (Sparks), Hawk View. Waitlist status conflicting; verify.",
-    "sources": [
-      "https://www.renoha.org/public-housing/",
-      "https://www.washoecounty.gov/mgrsoff/files/Item-5---Reno-Housing-Authority.pdf",
-      "https://www.renoha.org/reno-housing-authority-waitlists-open/"
-    ],
-    "confidence": "high",
-    "group": "Affordable / Low-cost",
-    "also_in": [],
-    "id": "reno-housing-authority-public-housing-8-complexes-750-units"
   },
   {
     "name": "Riverside Artist Lofts",
@@ -1145,30 +1093,6 @@
     "id": "silver-sage-at-neil-road"
   },
   {
-    "name": "Silvercrest Senior Residence",
-    "operator": null,
-    "category": "lihtc_senior",
-    "population": "seniors 62+",
-    "address": null,
-    "city": "Reno",
-    "phone": null,
-    "website": null,
-    "units": null,
-    "ami_limits": null,
-    "typical_rent": null,
-    "how_to_apply": "Contact the property leasing office directly; LIHTC properties must accept Housing Choice Vouchers. Verify waitlist status.",
-    "funding": null,
-    "status": "open",
-    "notes": "Listed in Washoe County 2024 senior brochure.",
-    "sources": [
-      "https://www.washoecounty.gov/seniorsrv/files/2024-Senior-Affordable-Housing-Brochure.pdf"
-    ],
-    "confidence": "low",
-    "group": "Affordable / Low-cost",
-    "also_in": [],
-    "id": "silvercrest-senior-residence"
-  },
-  {
     "name": "Sutro Senior Sanctuary",
     "operator": null,
     "category": "lihtc_senior",
@@ -1856,7 +1780,7 @@
     "operator": "Reno Housing Authority; case management by VA Sierra Nevada Health Care System",
     "category": "permanent_supportive_housing",
     "population": "Homeless and extremely low-income veterans",
-    "address": "1525 E. Ninth St, 89512",
+    "address": "Property address not published; apply at RHA office, 1525 E. Ninth St, 89512",
     "city": "Reno",
     "phone": "(775) 329-3630",
     "website": "https://www.renoha.org/rha-properties/dick-scott/",
@@ -1963,7 +1887,7 @@
     "operator": "Washoe County Housing & Homeless Services (campus operator VOA)",
     "category": "permanent_supportive_housing",
     "population": "Chronically homeless / people exiting homelessness (single adults)",
-    "address": "Nevada Cares Campus, E. Fourth St (verify exact address)",
+    "address": "100 Cares Dr, Reno, NV 89512 (Nevada Cares Campus)",
     "city": "Reno",
     "phone": "775-325-8210",
     "website": "https://www.washoecounty.gov/homeless/shelter_and_services/cares_campus/psh.php",
@@ -2123,21 +2047,25 @@
     "city": "Reno",
     "phone": "(775) 329-3630",
     "website": "https://www.renoha.org/for-applicants/",
-    "units": null,
+    "units": 750,
     "how_to_apply": "Direct application to RHA public housing waitlist (online portal / 1525 E. Ninth St); text RHARESIDENT to 888777 for waitlist alerts",
     "waitlist_status": "OPEN: all public housing sites, general project-based, Silverada Manor, Pilgrims Rest (opened Nov 3, 2025); Village at Hawk View PBV (opened Apr 6, 2026)",
     "funding": "HUD",
     "status": "active",
-    "notes": "~690-751 public housing units in 8 complexes (Essex Manor, Mineral Manor, John McGraw Court, Myra Birch Manor, Silverada Manor, Tom Sawyer Village, Stead Manor, Hawk View); 5 family, 3 senior/disabled. Preference for applicants completing Washoe County PSH programs.",
+    "notes": "~690-751 public housing units in 8 complexes (Essex Manor, Mineral Manor, John McGraw Court, Myra Birch Manor, Silverada Manor, Tom Sawyer Village, Stead Manor, Hawk View); 5 family, 3 senior/disabled. Preference for applicants completing Washoe County PSH programs. | MERGED: Complexes include Mineral Manor, Silverada Manor (150), Stead Manor (68), Myra Birch Manor, Essex Manor, Tom Sawyer Village (senior), John McGraw Court (senior, Sparks), Silver Sage Court (Sparks), Hawk View. Waitlist status conflicting; verify.",
     "sources": [
-      "https://renoha.org/waitlists-open-for-affordable-housing-programs",
       "https://renoha.org/for-applicants",
-      "https://www.renoha.org/wp-content/uploads/2023/12/FINAL-RHA-OppKnocks-Booklet-Nov-16.pdf"
+      "https://renoha.org/waitlists-open-for-affordable-housing-programs",
+      "https://www.renoha.org/public-housing/",
+      "https://www.renoha.org/reno-housing-authority-waitlists-open/",
+      "https://www.renoha.org/wp-content/uploads/2023/12/FINAL-RHA-OppKnocks-Booklet-Nov-16.pdf",
+      "https://www.washoecounty.gov/mgrsoff/files/Item-5---Reno-Housing-Authority.pdf"
     ],
     "confidence": "high",
     "group": "PSH / Public / HUD",
     "also_in": [],
-    "id": "rha-public-housing-project-based-assistance-waitlists"
+    "id": "rha-public-housing-project-based-assistance-waitlists",
+    "ami_limits": "<=80% AMI; rent ~30% of income"
   },
   {
     "name": "RHA Reno Avenue development",
@@ -2412,7 +2340,7 @@
     "waitlist_status": "Likely long or closed (2019 aggregator)",
     "funding": "HUD Section 202",
     "status": "open",
-    "notes": "56 vs 57 units across sources; built ~1996; 1&2 BR.",
+    "notes": "56 vs 57 units across sources; built ~1996; 1&2 BR. | MERGED: Listed in Washoe County 2024 senior brochure.",
     "sources": [
       "https://affordablehousingonline.com/housing-search/Nevada/Reno/Reno-Silvercrest-Residence/10020657",
       "https://projects.propublica.org/hud/properties/800014708",
@@ -2622,18 +2550,20 @@
     "waitlist_status": "CLOSED (as of latest RHA applicant page and Nov 2025 announcement; FY2026 MTW report says HCV list did not open during FY2026)",
     "funding": "HUD HCV / MTW",
     "status": "active",
-    "notes": "Voucher count varies by doc: ~3,110 (older) vs 2,638 HCV (board packet). Preferences include elderly, disabled, homeless, veterans, local residency. Absorbing EHV holders could reduce new issuance.",
+    "notes": "Voucher count varies by doc: ~3,110 (older) vs 2,638 HCV (board packet). Preferences include elderly, disabled, homeless, veterans, local residency. Absorbing EHV holders could reduce new issuance. | MERGED: ",
     "sources": [
-      "https://www.renoha.org/for-applicants/",
-      "https://renoha.org/waitlists-open-for-affordable-housing-programs",
+      "https://affordablehousingonline.com/housing-waiting-lists/Section-8-Voucher/Reno-Housing-Authority-Housing-Choice-Voucher-Waitlist/115200",
       "https://mynews4.com/news/local/waitlists-for-reno-public-housing-project-based-assistance-open-section-8-remains-closed",
-      "https://www.renoha.org/wp-content/uploads/2026/09/RHA_FY2026_MTWReport.pdf",
-      "https://affordablehousingonline.com/housing-waiting-lists/Section-8-Voucher/Reno-Housing-Authority-Housing-Choice-Voucher-Waitlist/115200"
+      "https://renoha.org/waitlists-open-for-affordable-housing-programs",
+      "https://www.renoha.org/for-applicants/",
+      "https://www.renoha.org/reno-housing-authority-waitlists-open/",
+      "https://www.renoha.org/wp-content/uploads/2026/09/RHA_FY2026_MTWReport.pdf"
     ],
     "confidence": "high",
     "group": "PSH / Public / HUD",
     "also_in": [],
-    "id": "housing-choice-voucher-section-8-reno-housing-authority"
+    "id": "housing-choice-voucher-section-8-reno-housing-authority",
+    "ami_limits": "generally <=50% AMI"
   },
   {
     "name": "RHA Project-Based Vouchers (special populations)",
@@ -2735,7 +2665,7 @@
     "operator": "Washoe County Housing and Homeless Services (lead/owner); Volunteers of America Northern California & Northern Nevada (shelter operator per City of Reno page and VOA job postings; current 2026 contract term not confirmed)",
     "category": "emergency_shelter",
     "population": "All adults 18+ (primarily men; couples, women and people with pets in limited capacity). Unaccompanied minors referred elsewhere. Women referred to Our Place first, accepted at NCC if Our Place is full.",
-    "address": "1800 Threlkel St (newer county pages use 100 Cares Drive), Reno, NV 89512",
+    "address": "100 Cares Dr, Reno, NV 89512 (older listings: 1800 Threlkel St)",
     "city": "Reno",
     "phone": "(775) 329-4141",
     "website": "https://www.washoecounty.gov/homeless/shelter_and_services/cares_campus/emergency_shelter.php",
@@ -2743,7 +2673,7 @@
     "units": "549 beds (down from 604 after private cubbies were added, c. 2023); news sources still say '600+'. 2news Oct 2026 reported only 10 of 549 beds open on Oct 8, 2026.",
     "funding": "Washoe County (general fund/ARPA for construction; campus cost ~$78M per May 2026 News Anyway); City of Reno/Sparks interlocal contributions historically",
     "status": "open",
-    "notes": "County became lead entity Sept 1, 2021. Seniors reportedly 30-40% of guests (July 2026 op-ed). April 2026 internal investigation of former HHS head Dana Searcy (resigned 2025) found operational failures in county homeless services. Address conflict: 1800 Threlkel St vs 100 Cares Drive. Phone conflicts across county pages (329-4141, 325-8200, 325-8210).",
+    "notes": "County became lead entity Sept 1, 2021. Seniors reportedly 30-40% of guests (July 2026 op-ed). April 2026 internal investigation of former HHS head Dana Searcy (resigned 2025) found operational failures in county homeless services. Current county Cares Campus page (checked Dec 2026) gives 100 Cares Drive and (775) 325-8200; 1800 Threlkel St is the older address. Phone conflicts across county pages (329-4141, 325-8200, 325-8210).",
     "sources": [
       "https://www.washoecounty.gov/homeless/shelter_and_services/cares_campus/emergency_shelter.php",
       "https://www.washoecounty.gov/homeless/files/NCC-External-Policy-FINAL-1.14.2025.pdf",
@@ -2913,7 +2843,7 @@
     "operator": "Reno Initiative for Shelter and Equality (RISE) as of July 1, 2026 (replacing Karma Box Project); Washoe County owner",
     "category": "safe_camp/sanctioned_camp",
     "population": "Adults experiencing homelessness unable to access indoor shelter",
-    "address": "Nevada Cares Campus, 1800 Threlkel St / Cares Dr area, Reno, NV 89512",
+    "address": "Nevada Cares Campus, 100 Cares Dr, Reno, NV 89512",
     "city": "Reno",
     "phone": "(775) 329-4141",
     "website": "https://washoecounty.gov/homeless/shelter_and_services/cares_campus/safe_camp.php",
