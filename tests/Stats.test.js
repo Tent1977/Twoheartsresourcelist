@@ -127,7 +127,16 @@ describe('addedInLastDays()', () => {
   beforeEach(() => { resources = makeResources(); });
 
   test('counts resources created today (0 days)', () => {
-    expect(addedInLastDays(resources, 0)).toBeGreaterThanOrEqual(1);
+    // With days = 0 the cutoff is "right now", so a record only counts if the
+    // clock has not moved since it was created. Freeze the clock so this does
+    // not depend on how fast the test runs (it failed in CI when 1 ms passed).
+    jest.useFakeTimers({ now: new Date('2026-06-01T12:00:00Z') });
+    try {
+      const fresh = makeResources();
+      expect(addedInLastDays(fresh, 0)).toBe(1);
+    } finally {
+      jest.useRealTimers();
+    }
   });
 
   test('counts resources created in the last 7 days', () => {
