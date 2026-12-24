@@ -1,14 +1,19 @@
 # Test Coverage Analysis — Two Hearts Resource List
 
-## Current State
+## Current State (updated 2026-12-21)
 
-| Module | Test file exists | Coverage level | Notes |
-|---|---|---|---|
-| `src/ResourceList.js` | Yes | ~55% | Several method branches and behaviors untested |
-| `src/Validator.js` | Yes | ~50% | `validateZip` entirely untested; edge cases missing |
-| `src/Search.js` | **No** | 0% | No test file at all |
-| `src/Stats.js` | **No** | 0% | No test file at all |
-| `src/Storage.js` | **No** | 0% | No test file at all |
+Everything in the plan below has been done. 207 tests pass and every module is at 100% for statements, branches, functions and lines.
+
+| Module | Test file | Coverage |
+|---|---|---|
+| `src/ResourceList.js` | `tests/ResourceList.test.js` | 100% |
+| `src/Validator.js` | `tests/Validator.test.js` | 100% |
+| `src/Search.js` | `tests/Search.test.js` | 100% |
+| `src/Stats.js` | `tests/Stats.test.js` | 100% |
+| `src/Storage.js` | `tests/Storage.test.js` | 100% |
+| `src/index.js` | `tests/index.test.js` | export check (left out of the coverage numbers by config) |
+
+The original plan is kept below for reference.
 
 ---
 

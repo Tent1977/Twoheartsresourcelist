@@ -2,8 +2,8 @@
 **Account:** ableexperience@gmail.com  
 **Repository:** Tent1977/Twoheartsresourcelist (GitHub)  
 **Active Branch:** `claude/analyze-test-coverage-xVHkm`  
-**Last updated:** 2026-08-16  
-**Test suite:** 192 tests — all passing
+**Last updated:** 2026-12-21  
+**Test suite:** 207 tests — all passing
 
 ---
 
@@ -28,8 +28,13 @@ Twoheartsresourcelist/
 │   ├── Stats.js                  ← Counts, summaries, incomplete-record finder
 │   └── Storage.js                ← JSON file-based persistence (save/load/delete)
 └── tests/
-    ├── ResourceList.test.js      ← Partial tests (~55% coverage)
-    └── Validator.test.js         ← Partial tests (~50% coverage)
+    ├── ResourceList.test.js
+    ├── Validator.test.js
+    ├── Search.test.js
+    ├── Stats.test.js
+    ├── Storage.test.js
+    ├── integration.test.js
+    └── index.test.js
 ```
 
 ---
@@ -101,16 +106,16 @@ File system persistence using JSON.
 
 ## Test Coverage — Final Numbers
 
-192 tests across 6 suites, all passing.
+207 tests across 7 suites, all passing.
 
 | File | Statements | Branches | Functions | Lines |
 |---|---|---|---|---|
 | `ResourceList.js` | 100% | 100% | 100% | 100% |
 | `Validator.js` | 100% | 100% | 100% | 100% |
-| `Search.js` | 100% | 95% | 100% | 100% |
-| `Stats.js` | 100% | 82% | 100% | 100% |
-| `Storage.js` | 100% | 73% | 100% | 100% |
-| **Overall** | **100%** | **95%** | **100%** | **100%** |
+| `Search.js` | 100% | 100% | 100% | 100% |
+| `Stats.js` | 100% | 100% | 100% | 100% |
+| `Storage.js` | 100% | 100% | 100% | 100% |
+| **Overall** | **100%** | **100%** | **100%** | **100%** |
 
 ### Test files
 
@@ -123,12 +128,16 @@ File system persistence using JSON.
 | `tests/Storage.test.js` | covers load/save/delete with real temp files; error and round-trip cases |
 | `tests/integration.test.js` | end-to-end save→load→query→stats pipeline |
 
-### Remaining branch gaps (not blocking)
+| `tests/index.test.js` | checks the entry point exports and that the pieces work together |
 
-The uncovered branches are defensive guards that are unreachable in normal use:
-- `Search.js` lines 46, 64 — ternary fallbacks inside `filterByCategory` and `sortBy`
-- `Stats.js` lines 13, 27 — `|| 'uncategorized'` and tie-break fallback in `topCategory`
-- `Storage.js` lines 15, 34, 45 — `fs.existsSync` false-paths already covered by `deleteStore` tests; the gaps are in `load` and `save` internal guards
+### Branch gaps closed
+
+The last uncovered branches were the default arguments and fallbacks:
+- `Search.js` — `sortBy()` and `paginate()` called with no options; page 0 and negative pages
+- `Stats.js` — records with no category counted as `uncategorized`; how `topCategory()` breaks a tie (first one wins)
+- `Storage.js` — `load()`, `save()` and `deleteStore()` with no path, run against a temp folder so the real `data/` folder is never touched
+
+The coverage threshold in `package.json` is now 95% so a drop gets caught, and a GitHub Actions workflow runs the tests on every push and pull request.
 
 ### Notable findings from testing
 
@@ -176,6 +185,7 @@ npm run test:watch
 | `4f20987` | Added Search, Stats, Storage, and integration test files (144 tests) |
 | `3dd299d` | Added .gitignore and package-lock.json |
 | `cd0d64a` | Filled remaining gaps in ResourceList and Validator tests (192 tests) |
+| (this PR) | Closed the last branch gaps, added entry point tests, raised the threshold, added CI (207 tests) |
 
 ---
 

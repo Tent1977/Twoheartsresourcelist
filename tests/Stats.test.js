@@ -51,6 +51,20 @@ describe('countByCategory()', () => {
     expect(countByCategory(all)).toEqual({});
   });
 
+  test('counts records with no category as "uncategorized"', () => {
+    // Records loaded from an old or hand-edited file may be missing a category
+    const list = [
+      { id: 1, active: true },
+      { id: 2, category: '', active: true },
+      { id: 3, category: 'food', active: true },
+    ];
+    expect(countByCategory(list)).toEqual({ uncategorized: 2, food: 1 });
+  });
+
+  test('treats a record with no active flag as active', () => {
+    expect(countByCategory([{ id: 1, category: 'food' }])).toEqual({ food: 1 });
+  });
+
   test('does not mutate input', () => {
     const copy = resources.map((r) => ({ ...r }));
     countByCategory(resources);
@@ -81,6 +95,25 @@ describe('topCategory()', () => {
     expect(typeof topCategory(resources)).toBe('string');
   });
 
+  test('on a tie, returns the category that appears first', () => {
+    const tied = [
+      { id: 1, category: 'shelter', active: true },
+      { id: 2, category: 'food',    active: true },
+      { id: 3, category: 'food',    active: true },
+      { id: 4, category: 'shelter', active: true },
+    ];
+    expect(topCategory(tied)).toBe('shelter');
+  });
+
+  test('a later category with a higher count wins', () => {
+    const list = [
+      { id: 1, category: 'shelter', active: true },
+      { id: 2, category: 'food',    active: true },
+      { id: 3, category: 'food',    active: true },
+    ];
+    expect(topCategory(list)).toBe('food');
+  });
+
   test('returns the single category when list has one active resource', () => {
     const single = [{ id: 1, category: 'education', active: true }];
     expect(topCategory(single)).toBe('education');
@@ -94,7 +127,16 @@ describe('addedInLastDays()', () => {
   beforeEach(() => { resources = makeResources(); });
 
   test('counts resources created today (0 days)', () => {
-    expect(addedInLastDays(resources, 0)).toBeGreaterThanOrEqual(1);
+    // With days = 0 the cutoff is "right now", so a record only counts if the
+    // clock has not moved since it was created. Freeze the clock so this does
+    // not depend on how fast the test runs (it failed in CI when 1 ms passed).
+    jest.useFakeTimers({ now: new Date('2026-06-01T12:00:00Z') });
+    try {
+      const fresh = makeResources();
+      expect(addedInLastDays(fresh, 0)).toBe(1);
+    } finally {
+      jest.useRealTimers();
+    }
   });
 
   test('counts resources created in the last 7 days', () => {

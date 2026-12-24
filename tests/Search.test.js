@@ -181,7 +181,7 @@ describe('sortBy()', () => {
   beforeEach(() => { resources = makeResources(); });
 
   test('sorts by name ascending by default', () => {
-    const sorted = sortBy(resources, 'name');
+    const sorted = sortBy(resources);
     const names = sorted.map((r) => r.name);
     expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' })));
   });
@@ -216,6 +216,21 @@ describe('sortBy()', () => {
 
   test('empty input returns empty array', () => {
     expect(sortBy([], 'name')).toHaveLength(0);
+  });
+
+  test('uses ascending order when only the field is given', () => {
+    const byCat = sortBy(resources, 'category').map((r) => r.category);
+    expect(byCat).toEqual(sortBy(resources, 'category', 'asc').map((r) => r.category));
+  });
+
+  test('treats an unknown direction as ascending', () => {
+    const odd = sortBy(resources, 'name', 'sideways').map((r) => r.name);
+    expect(odd).toEqual(sortBy(resources, 'name', 'asc').map((r) => r.name));
+  });
+
+  test('sorts numbers as text, so 10 comes before 9', () => {
+    const nums = [{ id: 9 }, { id: 10 }, { id: 1 }];
+    expect(sortBy(nums, 'id').map((r) => r.id)).toEqual([1, 10, 9]);
   });
 });
 
@@ -254,6 +269,18 @@ describe('paginate()', () => {
     const result = paginate(items, 99, 10);
     expect(result.page).toBe(3);
     expect(result.items[0].id).toBe(21);
+  });
+
+  test('defaults to page 1 with 10 items per page', () => {
+    const result = paginate(items);
+    expect(result.page).toBe(1);
+    expect(result.items).toHaveLength(10);
+    expect(result.totalPages).toBe(3);
+  });
+
+  test('page 0 or a negative page is treated as page 1', () => {
+    expect(paginate(items, 0, 10).page).toBe(1);
+    expect(paginate(items, -4, 10).items[0].id).toBe(1);
   });
 
   test('pageSize larger than total returns all items on one page', () => {

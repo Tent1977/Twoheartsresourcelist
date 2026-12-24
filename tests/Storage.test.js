@@ -8,9 +8,7 @@ function tmpFile() {
   return path.join(os.tmpdir(), `storage-test-${Date.now()}-${Math.floor(Math.random() * 1e6)}.json`);
 }
 
-afterEach(() => {
-  // Clean up any temp files created during the test (best-effort)
-});
+// Note: most tests below clean up their own files in a finally block.
 
 // ── load() ────────────────────────────────────────────────────────────────
 
@@ -169,5 +167,48 @@ describe('deleteStore()', () => {
     fs.writeFileSync(p, JSON.stringify([{ id: 1 }]), 'utf-8');
     deleteStore(p);
     expect(load(p)).toEqual([]);
+  });
+});
+
+
+// ── default file path ─────────────────────────────────────────────────────
+// When no path is passed, Storage uses <cwd>/data/resources.json. These tests
+// point cwd at a fresh temp folder so the real project folder is never touched.
+
+describe('default file path', () => {
+  let tmpDir;
+  let Storage;
+
+  beforeEach(() => {
+    tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'storage-default-'));
+    jest.spyOn(process, 'cwd').mockReturnValue(tmpDir);
+    jest.isolateModules(() => {
+      Storage = require('../src/Storage');
+    });
+  });
+
+  afterEach(() => {
+    jest.restoreAllMocks();
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  });
+
+  test('DEFAULT_PATH is data/resources.json under the working folder', () => {
+    expect(Storage.DEFAULT_PATH).toBe(path.join(tmpDir, 'data', 'resources.json'));
+  });
+
+  test('load() with no path returns [] when nothing has been saved', () => {
+    expect(Storage.load()).toEqual([]);
+  });
+
+  test('save() with no path creates the data folder and file', () => {
+    Storage.save([{ id: 1, name: 'Food Bank' }]);
+    expect(fs.existsSync(Storage.DEFAULT_PATH)).toBe(true);
+    expect(Storage.load()).toEqual([{ id: 1, name: 'Food Bank' }]);
+  });
+
+  test('deleteStore() with no path removes the default file', () => {
+    Storage.save([]);
+    expect(Storage.deleteStore()).toBe(true);
+    expect(Storage.deleteStore()).toBe(false);
   });
 });
