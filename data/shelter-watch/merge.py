@@ -52,7 +52,11 @@ print('dupes merged:', [r['name']+' <- '+','.join(r['also_in']) for r in rows if
 # manual merges of near-duplicates: (drop, keep)
 pairs = [('Sierra Manor','Sierra Manor I & II'),('Golden Apartments (Golden I)','Golden I Apartments (Golden Apartments)'),
  ('Hawk View Apartments (redevelopment)','The Village at Hawk View (Hawk View Apartments redevelopment)'),
- ('Catholic Charities of Northern Nevada - St. Vincent\'s Residences / Battle Born Housing Plus','Battle Born Housing Plus (St. Vincent\'s Residences)')]
+ ('Catholic Charities of Northern Nevada - St. Vincent\'s Residences / Battle Born Housing Plus','Battle Born Housing Plus (St. Vincent\'s Residences)'),
+ # Dec 2026 audit: same program or same building listed twice
+ ('Reno Housing Authority Housing Choice Voucher (Section 8) Program','Housing Choice Voucher (Section 8) - Reno Housing Authority'),
+ ('Reno Housing Authority - Public Housing (8 complexes, ~750 units)','RHA Public Housing & Project-Based Assistance waitlists'),
+ ('Silvercrest Senior Residence','Reno Silvercrest Residence')]
 by = {r['name']:r for r in rows}
 for d,k in pairs:
     a,b = by.pop(d), by[k]

@@ -3,7 +3,7 @@
 Static site, no build tools. Open `index.html` through any web server (e.g. `python3 -m http.server`).
 
 ## What phase 1 does
-- 155 shelter and housing listings for Reno, Sparks and Washoe County, searchable and filterable
+- 152 shelter and housing listings for Reno, Sparks and Washoe County, searchable and filterable
   (type, who it serves, research confidence).
 - Facility profile: basics, sources, research notes. DV shelter / confidential addresses are never shown.
 - Resident reviews: 11 ratings (happy, comfortable, affordable, residents first, clean, safe, rules fair,
